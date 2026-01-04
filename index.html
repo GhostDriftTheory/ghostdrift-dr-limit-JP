@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostDrift 限界定理：決断と責任の数理的境界（ZF集合論版）</title>
+    <!-- Polyfill削除によるサプライチェーンリスクの低減 -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --paper-color: #ffffff;
+            --text-color: #2c3e50;
+            --accent-color: #003366;
+            --border-color: #e1e4e8;
+        }
+        
+        body {
+            font-family: "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .paper {
+            background-color: var(--paper-color);
+            width: 100%;
+            max-width: 800px;
+            padding: 60px 80px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-color);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            color: #111;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .author {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 60px;
+            color: #333;
+        }
+
+        h2 {
+            font-size: 18px;
+            border-bottom: 1px solid #aaa;
+            padding-bottom: 8px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #111;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin-top: 35px;
+            font-weight: bold;
+            color: #222;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .abstract {
+            font-size: 14px;
+            margin: 0 40px 50px 40px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--accent-color);
+            font-style: italic;
+            color: #444;
+        }
+
+        .theorem-box {
+            border: 1px solid #333;
+            padding: 20px 25px;
+            margin: 30px 0;
+            background-color: #fff;
+            position: relative;
+        }
+
+        .theorem-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            font-family: sans-serif;
+            color: #000;
+        }
+
+        .proof {
+            margin-top: 15px;
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 2px solid #ddd;
+            font-size: 0.95em;
+            color: #444;
+        }
+        
+        .proof-title {
+            font-style: italic;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+            color: #222;
+        }
+
+        .proof-end {
+            text-align: right;
+            margin-top: 5px;
+            font-size: 0.8em;
+            font-style: normal;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* 参考文献リンク用スタイル */
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent-color);
+        }
+        a:hover {
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-color);
+            background-color: rgba(0, 51, 102, 0.05);
+        }
+        
+        .references ol {
+            padding-left: 20px;
+        }
+        .references li {
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            word-break: break-word; /* 長いURLやタイトルでの改行 */
+        }
+
+        /* 数式の横スクロール対応（スマホ向け） */
+        mjx-container[display="true"] {
+            overflow-x: auto;
+            overflow-y: hidden;
+            max-width: 100%;
+            padding: 10px 0;
+        }
+
+        /* モバイル対応 */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+            .paper {
+                padding: 30px 20px;
+            }
+            .abstract {
+                margin: 0 0 30px 0;
+                padding: 15px;
+            }
+            h1 {
+                font-size: 20px;
+            }
+            .subtitle {
+                font-size: 13px;
+                margin-bottom: 30px;
+            }
+            .paper {
+                box-shadow: none; /* スマホではフラットに */
+            }
+            .theorem-box {
+                padding: 15px;
+                margin: 20px 0;
+            }
+            h2 {
+                font-size: 17px;
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="paper">
+    <h1>GhostDrift 限界定理：<br>決断と責任の数理的境界</h1>
+    <div class="subtitle">Mathematical Necessity of Exploration Intervals for Responsible Decision Making</div>
+    
+    <div class="author">
+        <strong>GhostDrift Research Project</strong><br>
+        Version 4.1 (Refined Proof & Mobile Optimized)<br>
+        Date: 2026-01-04
+    </div>
+
+    <div class="abstract">
+        <strong>Abstract:</strong>
+        本稿は、意思決定システムにおける「責任（Responsibility）」の成立条件を、ZF集合論（Zermelo-Fraenkel set theory without Choice）の枠組みで厳密に定式化する。責任の帰属可能性を「決定写像の像上における左逆写像の存在」と定義し、これが写像の単射性と同値であることを証明する。
+        さらに、コンテキスト空間の「豊かさ（Richness）」を、冪集合への全射の存在として定義し、カントールの定理（対角線論法：冪集合への全射は存在しない）を用いて、探索区間を欠いた系における責任固定の原理的不可能性（GhostDrift限界定理）を導出する。
+        最後に、探索区間を時間構造を持つ有限列として公理化し、責任固定性を回復させるための数理的十分条件を示す。
+        本結果は、<a href="#Kroll2017">[Kroll2017]</a>, <a href="#Cheney2009">[Cheney2009]</a>, <a href="#Karimi2022">[Karimi2022]</a> 等で議論される説明責任や来歴の問題に対し、数学的な境界条件を与えるものである。
+    </div>
+
+    <h2>1. 序論</h2>
+    <p>
+        自動化された意思決定における「責任の蒸発」現象に対し、本稿は倫理的アプローチではなく、構造的な不可能性証明を与えることを目的とする。ZF公理系を採用し、選択公理への依存を排した最小条件での構成的証明を行う。
+    </p>
+
+    <h3>1.1 先行研究と位置づけ（Related Work）</h3>
+    <p>
+        本稿の主張は、以下の既存研究領域と交差する。
+        (i) アルゴリズム的意思決定における説明責任・責任ギャップ（例：<a href="#Matthias2004">[Matthias2004]</a>, <a href="#Kroll2017">[Kroll2017]</a>）。
+        (ii) データ/意思決定の来歴（provenance）を記録し監査可能性を確保する枠組み（例：<a href="#W3CPROV">[W3CPROV]</a>, <a href="#Cheney2009">[Cheney2009]</a>, <a href="#Singh2019">[Singh2019]</a>）。
+        (iii) アルゴリズム的介入（Recourse）や事後説明の頑健性（例：<a href="#Karimi2022">[Karimi2022]</a>, <a href="#Upadhyay2021">[Upadhyay2021]</a>, <a href="#Rudin2019">[Rudin2019]</a>）。
+    </p>
+    <p>
+        ただし既存研究の多くは「何を説明・記録すべきか」を政策・設計論として論じるのに対し、
+        本稿はそれ以前に、<em>探索区間（探索ログ）を欠くと責任固定（左逆の存在）が集合論的に成立しえない</em>という
+        <strong>必要条件（不可能性）</strong>を写像論として与える点に特徴がある。
+    </p>
+
+    <h2>2. 定義と基本補題</h2>
+
+    <h3>2.0 集合論的準備（ZF）</h3>
+    <p>
+        本稿は ZF 上で議論する。順序対は Kuratowski により \((a,b):=\{\{a\},\{a,b\}\}\) と定義し、関係（relation）は順序対の集合として扱う。関数（写像）\(f\) とは、定義域 \(\mathrm{Dom}(f)\) の任意の \(x\) に対し \((x,y)\in f\) を満たす \(y\) が高々一つである関係であり、一意の \(y\) を \(f(x)\) と書く。
+        また、\(f:A\to B\) は \(\mathrm{Dom}(f)=A\) かつ \(\mathrm{Im}(f)\subseteq B\) を満たす関数である。
+        像は \(\mathrm{Im}(f):=\{y\in B\mid \exists x\in A\,((x,y)\in f)\}\) と定義し（分出公理）、制限写像は \(f\upharpoonright S:=\{(x,y)\in f\mid x\in S\}\) とする（分出公理）。
+        単射（injective）は \(\forall x_1,x_2\in\mathrm{Dom}(f)\,(f(x_1)=f(x_2)\Rightarrow x_1=x_2)\) をいい、全射（surjective）は \(\mathrm{Im}(f)=B\)（同値に \(\forall y\in B\,\exists x\in A\,(f(x)=y)\)）をいう。
+    </p>
+
+    <h3>2.1 数理モデルと責任固定可能性</h3>
+    <p>
+        本稿では、全ての議論を ZF 集合論の公理系内で行うため、以下のコンテキスト空間等は全て（真のクラスではなく）集合であると仮定する。
+    </p>
+    <ul>
+        <li>\(\mathcal{C}\): コンテキスト空間（集合）</li>
+        <li>\(\mathcal{X}\): 観測トレース空間（集合）</li>
+        <li>\(\Phi: \mathcal{C} \to \mathcal{X}\): 決定写像</li>
+    </ul>
+
+    <p>
+        注：本稿の責任固定可能性（Fixability）は、統計的因果推論における「識別可能性（identifiability）」と同型である（比較：<a href="#Halpern2016">[Halpern2016]</a>, <a href="#Pearl2009">[Pearl2009]</a>）。
+    </p>
+
+    <div class="theorem-box">
+        <span class="theorem-title">定義 1（責任固定可能性 / Fixability）</span>
+        写像 \(\Phi: \mathcal{C} \to \mathcal{X}\) が「責任固定可能」であるとは、写像 \(R: \mathrm{Im}(\Phi) \to \mathcal{C}\) が存在し、任意の \(c \in \mathcal{C}\) に対して以下が成立することをいう。
+        $$ R(\Phi(c)) = c $$
+    </div>
+
+    <h3>2.2 基礎的同値性</h3>
+
+    <div class="theorem-box">
+        <span class="theorem-title">補題 1（責任固定可能性と単射性の同値）</span>
+        任意の写像 \(\Phi: \mathcal{C} \to \mathcal{X}\) について、以下の2条件は同値である。
+        <ol>
+            <li>\(\Phi\) は責任固定可能である。</li>
+            <li>\(\Phi\) は単射（Injective）である。</li>
+        </ol>
+    </div>
+
+    <div class="proof">
+        <span class="proof-title">証明</span>
+        <p>
+            <strong>(1 \(\Rightarrow\) 2)</strong><br>
+            \(\Phi(c_1) = \Phi(c_2)\) とする。この値は \(\mathrm{Im}(\Phi)\) に属するため、左逆写像 \(R\) を適用できる。
+            $$ c_1 = R(\Phi(c_1)) = R(\Phi(c_2)) = c_2 $$
+            よって \(\Phi\) は単射である。
+        </p>
+        <p>
+            <strong>(2 \(\Rightarrow\) 1)</strong><br>
+            \(\Phi\) が単射であるとする。2.0 の定義に従い、各 \(c\in\mathcal{C}\) から順序対 \((\Phi(c),c)\) を作るクラス関数 \(c\mapsto(\Phi(c),c)\) を考える。置換公理（Axiom of Replacement）により
+            $$ R := \{(\Phi(c),c)\mid c\in\mathcal{C}\} $$
+            は集合として存在する。次に \(R\) が関数であることを示す。もし \((x,c_1)\in R\) かつ \((x,c_2)\in R\) なら、定義より \(x=\Phi(c_1)=\Phi(c_2)\) である。単射性より \(c_1=c_2\)。よって各 \(x\) に対する対応先は高々一つであり、\(R\) は関数である。
+            さらに \(x\in\mathrm{Dom}(R)\) は \(\exists c\in\mathcal{C}\,((x,c)\in R)\) と同値で、これは \(\exists c\in\mathcal{C}\,(x=\Phi(c))\) と同値であるから、\(\mathrm{Dom}(R)=\mathrm{Im}(\Phi)\) が従う。
+            最後に任意の \(c\in\mathcal{C}\) について \((\Phi(c),c)\in R\) なので、関数値の定義から \(R(\Phi(c))=c\) が成立する。<span class="proof-end">Q.E.D.</span>
+        </p>
+    </div>
+
+    <h2>3. GhostDrift 限界定理</h2>
+
+    <p>
+        ここでは、コンテキスト空間 \(\mathcal{C}\) がトレース空間 \(\mathcal{X}_0\) に比べて「十分に複雑」であることを、冪集合（Power Set）を用いた「豊かさ」として定式化する。
+    </p>
+
+    <h3>3.1 コンテキストの豊かさとカントールの定理</h3>
+
+    <div class="theorem-box">
+        <span class="theorem-title">定義 2（コンテキスト豊かさ / Context Richness）</span>
+        集合 \(\mathcal{C}\) がトレース空間 \(\mathcal{X}_0\) に対して「豊か」であるとは、\(\mathcal{C}\) から冪集合 \(\mathcal{P}(\mathcal{X}_0)\) への全射が存在することをいう：
+        $$ \exists h:\mathcal{C}\twoheadrightarrow \mathcal{P}(\mathcal{X}_0). $$
+    </div>
+
+    <div class="theorem-box">
+        <span class="theorem-title">補題 3（Cantor / 冪集合への全射は存在しない）</span>
+        任意の集合 \(X\) について、\(X\) から \(\mathcal{P}(X)\) への全射は存在しない：
+        $$ \neg\exists f:X\twoheadrightarrow \mathcal{P}(X). $$
+    </div>
+
+    <div class="proof">
+        <span class="proof-title">証明（補題 3）</span>
+        <p>
+            任意の写像 \(f:X\to\mathcal{P}(X)\) を取る。分出公理により
+            $$ D:=\{x\in X\mid x\notin f(x)\}\subseteq X $$
+            は集合として存在する。任意の \(x\in X\) について、もし \(D=f(x)\) なら \(x\in D \Leftrightarrow x\notin f(x)=D\) となり矛盾する。よって \(\forall x\in X,\ D\neq f(x)\) が成立し、従って \(f\) は全射ではない。ゆえに \(X\) から \(\mathcal{P}(X)\) への全射は存在しない。<span class="proof-end">Q.E.D.</span>
+        </p>
+    </div>
+
+    <h3>3.2 限界定理の証明</h3>
+
+    <div class="theorem-box">
+        <span class="theorem-title">定理 1（GhostDrift 限界定理 / DR-Limit Theorem）</span>
+        <p>
+            <strong>仮定：</strong> \(\mathcal{C}\) は \(\mathcal{X}_0\) に対して豊かである（定義2）。
+        </p>
+        <p>
+            このとき、決定写像 \(\Phi_0: \mathcal{C} \to \mathcal{X}_0\) が何であっても、それは責任固定可能ではない。
+        </p>
+    </div>
+
+    <div class="proof">
+        <span class="proof-title">証明</span>
+        <p>
+            背理法による。ある \(\Phi_0: \mathcal{C}\to\mathcal{X}_0\) が責任固定可能であると仮定する。
+            まず補題 1 の (1\(\Rightarrow\)2) より、\(\Phi_0\) は単射である。
+            次に、補題 1 の (2\(\Rightarrow\)1) の証明における構成により、像上の左逆写像 \(R:\mathrm{Im}(\Phi_0)\to\mathcal{C}\) が存在し、\(\forall c\in\mathcal{C},\ R(\Phi_0(c))=c\) が成り立つ。
+            
+            一方、仮定（定義2）より全射 \(h:\mathcal{C}\twoheadrightarrow\mathcal{P}(\mathcal{X}_0)\) が存在する。
+            ここで合成写像 \(h\circ R\) を考えると、\(R\) の定義域は \(\mathrm{Im}(\Phi_0)\)、値域は \(\mathcal{C}\) であり、\(h\) の定義域は \(\mathcal{C}\) であるため、\(h\circ R\) は \(\mathrm{Im}(\Phi_0)\) を定義域とする関数として定まる。
+
+            そこで写像 \(g:\mathcal{X}_0\to\mathcal{P}(\mathcal{X}_0)\) を
+            $$ g(x):=\begin{cases}
+            (h\circ R)(x) & (x\in \mathrm{Im}(\Phi_0)),\\
+            \emptyset & (x\notin \mathrm{Im}(\Phi_0))
+            \end{cases} $$
+            により定義する。ここで \(\mathrm{Im}(\Phi_0)\) は 2.0 の定義により分出公理で集合として得られる。
+            また直積 \(\mathcal{X}_0\times\mathcal{P}(\mathcal{X}_0)\) は順序対の定義の下で冪集合・分出公理から集合として構成できる。
+            そこで
+            $$ G:=\{(x,y)\in \mathcal{X}_0\times\mathcal{P}(\mathcal{X}_0)\mid (x\in\mathrm{Im}(\Phi_0)\wedge y=(h\circ R)(x))\ \vee\ (x\notin\mathrm{Im}(\Phi_0)\wedge y=\emptyset)\} $$
+            と置けば、分出公理により \(G\) は集合であり、場合分けにより各 \(x\) に対する \(y\) が一意なので \(G\) は関数のグラフである。以後 \(g\) をこの関数とみなす。
+            
+            任意の \(S\in\mathcal{P}(\mathcal{X}_0)\) を取ると、\(h\) が全射なので \(\exists c\in\mathcal{C}\,(h(c)=S)\) がある。\(x:=\Phi_0(c)\in\mathrm{Im}(\Phi_0)\) とすれば
+            $$ g(x)=(h\circ R)(x)=h(R(\Phi_0(c)))=h(c)=S. $$
+            よって \(g\) は全射であり、\(\mathcal{X}_0\twoheadrightarrow\mathcal{P}(\mathcal{X}_0)\) が得られる。しかし補題 3 に反する。矛盾。従って \(\Phi_0\) は責任固定可能ではない。<span class="proof-end">Q.E.D.</span>
+        </p>
+    </div>
+
+    <p>
+        <strong>注釈：</strong> 定義2（\(\exists h:\mathcal{C}\twoheadrightarrow\mathcal{P}(\mathcal{X}_0)\)）は、\(\mathcal{C}\) が \(\mathcal{P}(\mathcal{X}_0)\) の全ての部分集合を「指し示せる」だけの表現力を持つことを意味する。有限集合の場合は \(|\mathcal{C}|\ge 2^{|\mathcal{X}_0|}\) を含意し、鳩ノ巣原理よりも強い構造的な不可能性を示す。
+    </p>
+    <p>
+        ※定理1は仮定「\(\exists h:\mathcal{C}\twoheadrightarrow\mathcal{P}(\mathcal{X}_0)\)」の下での不可能性である。したがって、\(\mathcal{C}\) がこの意味で豊かでない場合（表現力が制限されたコンテキスト集合）には、本定理から責任固定不可能性は直ちには導かれない。
+    </p>
+
+    <h2>4. 探索区間による解決の十分条件</h2>
+
+    <h3>4.0 探索区間の数学的公理化</h3>
+    <p>
+        探索ログを「時間順序・長さ・粒度・生成規則」を備えた対象として公理化する。イベント（観測・分岐・棄却・前提固定など）の集合を \(\mathcal{E}\) とし、自然数 \(n\in\omega\) を有限順序型 \(n:=\{0,1,\dots,n-1\}\)（自然順序付き）とみなす。
+        長さ \(n\) のログは関数 \(\gamma:n\to\mathcal{E}\)（すなわち有限列 \((\gamma(0),\dots,\gamma(n-1))\)）であり、ログ空間を
+        $$ \mathcal{L}:=\bigcup_{n\in\omega} \mathcal{E}^n $$
+        と定義する（ここで \(\mathcal{E}^n\) は \(n\) から \(\mathcal{E}\) への全関数全体）。この \(n\) が「探索区間（探索の時間軸）」であり、粒度は 1 ステップ（\(k\to k+1\)）で表現される。
+        生成規則は、関係 \(P\subseteq \mathcal{C}\times\mathcal{L}\) が各 \(c\in\mathcal{C}\) に対し一意の \(\gamma\in\mathcal{L}\) を割り当てること（\(\forall c\,\exists!\gamma\,((c,\gamma)\in P)\)）として与える。このとき \(\ell\) は \(\ell(c)=\gamma\iff (c,\gamma)\in P\) により定まる関数である。
+    </p>
+    <p>
+        （集合存在）各 \(n\in\omega\) に対し、\(\mathcal{E}^n\) は \(\mathcal{P}(n\times \mathcal{E})\) の部分集合として「\(n\) 上の全関数」という性質で分出されるので ZF で集合として存在する（冪集合公理＋分出公理）。
+        ここで直積 \(n\times\mathcal{E}\) は、順序対の定義の下で \(\mathcal{P}(\mathcal{P}(n\cup \mathcal{E}))\) の部分集合として分出され、ZF で集合として構成できる。
+        さらに写像 \(n\mapsto \mathcal{E}^n\) に置換公理を適用して \(\{\mathcal{E}^n\mid n\in\omega\}\) を集合として得て、和集合公理により \(\bigcup_{n\in\omega}\mathcal{E}^n\) が集合として存在する。
+    </p>
+
+    <h3>4.1 ファイバー分離と解決</h3>
+    <p>
+        \(\Phi_1(c) = (\Phi_0(c), \ell(c))\) とする。
+        \(\Phi_0\) によって情報が縮退した集合（ファイバー）を \(F_x = \{ c \in \mathcal{C} \mid \Phi_0(c) = x \}\) とする。
+    </p>
+
+    <div class="theorem-box">
+        <span class="theorem-title">補題 2（拡張写像の単射性条件）</span>
+        \(\Phi_1\) が単射であるための必要十分条件は、全ての \(x \in \mathcal{X}_0\) について、ログ写像の制限 \(\ell|_{F_x}: F_x \to \mathcal{L}\) が単射であることである。
+    </div>
+    <div class="proof">
+        <span class="proof-title">証明</span>
+        <p>
+            <strong>(\(\Rightarrow\))</strong> \(\Phi_1\) が単射であるとする。任意の \(x\in\mathcal{X}_0\) を取り、\(c_1,c_2\in F_x\) かつ \(\ell(c_1)=\ell(c_2)\) とする。このとき \(\Phi_0(c_1)=\Phi_0(c_2)=x\) であるから
+            $$ \Phi_1(c_1)=(\Phi_0(c_1),\ell(c_1))=(\Phi_0(c_2),\ell(c_2))=\Phi_1(c_2). $$
+            単射性より \(c_1=c_2\)。よって \(\ell|_{F_x}\) は単射である。<br><br>
+            <strong>(\(\Leftarrow\))</strong> 全ての \(x\in\mathcal{X}_0\) について \(\ell|_{F_x}\) が単射であるとする。任意の \(c_1,c_2\in\mathcal{C}\) に対し \(\Phi_1(c_1)=\Phi_1(c_2)\) とすると、順序対の等号より \(\Phi_0(c_1)=\Phi_0(c_2)=:x\) かつ \(\ell(c_1)=\ell(c_2)\)。したがって \(c_1,c_2\in F_x\) であり、\(\ell|_{F_x}\) の単射性から \(c_1=c_2\)。ゆえに \(\Phi_1\) は単射である。<span class="proof-end">Q.E.D.</span>
+        </p>
+    </div>
+
+    <div class="theorem-box">
+        <span class="theorem-title">系 1（解決の十分条件 / Sufficiency）</span>
+        ある探索ログ \(\ell:\mathcal{C}\to\mathcal{L}\) がファイバー分離的である、すなわち
+        $$ \forall x\in\mathcal{X}_0,\ \ell\upharpoonright F_x \text{ が単射} $$
+        を満たすとする。このとき拡張写像 \(\Phi_1(c)=(\Phi_0(c),\ell(c))\) は単射であり、したがって責任固定可能である。
+    </div>
+    
+    <p>
+        （例）もし各 \(c\in\mathcal{C}\) に対し、\(\ell(c)\) がファイバー \(F_{\Phi_0(c)}\) 上で一意な識別子（例：探索過程で確定した分岐列、または \(c\) の同値類内で一意なコミット値）を必ず含むよう設計されていれば、\(\ell\upharpoonright F_x\) は単射となり、\(\Phi_1\) は責任固定可能となる。
+    </p>
+
+    <div class="proof">
+        <span class="proof-title">証明</span>
+        <p>
+            仮定より、任意の \(x\in\mathcal{X}_0\) について \(\ell\upharpoonright F_x\) は単射である。補題 2 より、このとき \(\Phi_1\) は単射である。したがって補題 1 より \(\Phi_1\) は責任固定可能である。<span class="proof-end">Q.E.D.</span>
+        </p>
+    </div>
+
+    <h2>5. 結論と帰結</h2>
+
+    <h3>5.1 Post-hoc Impossibility</h3>
+    <p>
+        定理 1（定義2の仮定）より、トレース空間 \(\mathcal{X}_0\) だけに基づく任意の \(\Phi_0:\mathcal{C}\to\mathcal{X}_0\) は単射ではない。したがって、ある \(c_1\neq c_2\in\mathcal{C}\) とある \(x\in\mathcal{X}_0\) が存在して
+        $$ \Phi_0(c_1)=\Phi_0(c_2)=x $$
+        が成立する。よって、そのような \(x\) に対しては観測 \(x\) からコンテキストを一意に再構成する写像 \(R\) は存在せず、説明は原理的に一意固定できない（Post-hoc Impossibility）。
+    </p>
+
+    <h3>5.2 結論</h3>
+    <p>
+        以上の証明により、GhostDrift理論における「探索区間の必須性」は、ZF集合論上の定理として裏付けられた。
+        責任固定には単射性が必要であり（補題1）、十分な複雑性を持つコンテキストに対しては探索区間なしに単射性は成立しない（定理1）。
+        さらに拡張写像 \(\Phi_1(c)=(\Phi_0(c),\ell(c))\) については、補題1および補題2より次の同値が成り立つ：
+        $$ \Phi_1\ \text{が責任固定可能} \ \Longleftrightarrow\ \Phi_1\ \text{が単射} \ \Longleftrightarrow\ \forall x\in\mathcal{X}_0,\ \ell\upharpoonright F_x\ \text{が単射}. $$
+        従って「ファイバー分離条件」そのものが、\(\Phi_1\) の責任固定可能性と同値である。
+    </p>
+
+    <h2>Appendix A. 人文的背景：限界定理としての「責任の条件」</h2>
+    <p>
+        本稿の主張は、特定の倫理体系や価値判断を導入するものではない。むしろ、
+        ある構造条件（探索区間ログによるファイバー分離）が欠けるとき、
+        「責任の帰属（責任固定）」という語が数学的に成立しえない、という
+        否定的・制約的命題（limitative claim）を与える。
+        この形式は、数学内部の定理が外部の思考枠組みに影響した典型例――
+        たとえばゲーデルの不完全性定理（形式体系の自己完結的正当化の限界）や、
+        チューリングの停止問題（一般的判定手続きの限界）、
+        アローの不可能性定理（社会的集約の限界）――と同型である
+        （<a href="#Godel1931">[Godel1931]</a>, <a href="#Turing1936">[Turing1936]</a>, <a href="#Arrow1951">[Arrow1951]</a>）。
+    </p>
+    <h3>A.1 「理由を与えること」と責任</h3>
+    <p>
+        哲学・行為論の伝統では、責任は「当人が理由（reasons）を提示しうること」や、
+        行為を自らのものとして引き受けること（ownership / control）と結びつけて論じられてきた
+        （<a href="#Strawson1962">[Strawson1962]</a>, <a href="#Anscombe1957">[Anscombe1957]</a>,<a href="#Davidson1963">[Davidson1963]</a>, <a href="#FischerRavizza1998">[FischerRavizza1998]</a>）。
+        本稿の探索区間ログは、価値の正しさを保証するのではなく、
+        少なくとも「当時どの前提・棄却・分岐が存在したか」を検証可能に保存し、
+        責任固定（同定可能性）を成立させるための最小構造条件として位置づけられる。
+    </p>
+    <h3>A.2 近代制度における「責任の蒸発」</h3>
+    <p>
+        官僚制・巨大組織・自動化の下では、決定が下りても、
+        誰がどの理由でそれを決めたかが霧散しうる。
+        政治思想・社会理論はこの種の「責任の空洞化」を繰り返し扱ってきたが
+        （<a href="#Weber1946">[Weber1946]</a>, <a href="#Arendt1963">[Arendt1963]</a>）、
+        本稿はそれを規範として主張するのではなく、写像論として
+        「探索区間（情報保存）が欠けると責任固定が不可能になる」という
+        構造的境界条件として与える。
+    </p>
+    <h3>A.3 工学への戻し（ログ／来歴／監査）</h3>
+    <p>
+        この境界条件は、来歴（provenance）や decision provenance の議論と接続される。
+        すなわち探索区間ログは、単なる説明生成ではなく、事後検証を可能にする
+        保存構造として実装されうる（<a href="#W3CPROV">[W3CPROV]</a>, <a href="#Cheney2009">[Cheney2009]</a>,<a href="#Singh2019">[Singh2019]</a>）。
+    </p>
+
+    <h2>References</h2>
+    <div class="references">
+        <ol>
+          <li id="Matthias2004">[Matthias2004] Andreas Matthias, “The responsibility gap: Ascribing responsibility for the actions of learning automata,” 2004.</li>
+          <li id="Kroll2017">[Kroll2017] Joshua A. Kroll et al., “Accountable Algorithms,” University of Pennsylvania Law Review, 2017.</li>
+          <li id="W3CPROV">[W3CPROV] W3C, “PROV-DM: The PROV Data Model,” 2013.</li>
+          <li id="Cheney2009">[Cheney2009] James Cheney, Laura Chiticariu, and Wang-Chiew Tan, “Provenance in Databases: Why, How, and Where,” Foundations and Trends in Databases, 2009.</li>
+          <li id="Singh2019">[Singh2019] Jatinder Singh, Jennifer Cobbe, Chris Norval, “Decision Provenance: Harnessing data flow for accountable systems,” IEEE Access, 2019.</li>
+          <li id="Halpern2016">[Halpern2016] Joseph Y. Halpern, “Actual Causality,” MIT Press, 2016.</li>
+          <li id="Pearl2009">[Pearl2009] Judea Pearl, “Causality,” 2nd ed., Cambridge University Press, 2009.</li>
+          <li id="Karimi2022">[Karimi2022] Amir-Hossein Karimi et al., “A Survey of Algorithmic Recourse: Definitions, Formulations, Solutions, and Prospects,” IEEE Transactions on Pattern Analysis and Machine Intelligence, 2022.</li>
+          <li id="Upadhyay2021">[Upadhyay2021] Sohini Upadhyay et al., “Towards Robust and Reliable Algorithmic Recourse,” NeurIPS, 2021.</li>
+          <li id="Rudin2019">[Rudin2019] Cynthia Rudin, “Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead,” Nature Machine Intelligence, 2019.</li>
+          <li id="RFC6962">[RFC6962] RFC 6962, “Certificate Transparency,” 2013.</li>
+          <li id="CoverThomas">[CoverThomas] Thomas M. Cover and Joy A. Thomas, “Elements of Information Theory,” 2nd ed.</li>
+          
+          <!-- 文系・背景文献 -->
+          <li id="Godel1931">[Godel1931] Kurt Gödel, “Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I,” Monatshefte für Mathematik und Physik, 1931.</li>
+          <li id="Turing1936">[Turing1936] Alan M. Turing, “On Computable Numbers, with an Application to the Entscheidungsproblem,” Proceedings of the London Mathematical Society, 1936.</li>
+          <li id="Arrow1951">[Arrow1951] Kenneth J. Arrow, Social Choice and Individual Values, 1951.</li>
+          <li id="Strawson1962">[Strawson1962] P. F. Strawson, “Freedom and Resentment,” Proceedings of the British Academy, 1962.</li>
+          <li id="Anscombe1957">[Anscombe1957] G. E. M. Anscombe, Intention, 1957.</li>
+          <li id="Davidson1963">[Davidson1963] Donald Davidson, “Actions, Reasons, and Causes,” The Journal of Philosophy, 1963.</li>
+          <li id="FischerRavizza1998">[FischerRavizza1998] John M. Fischer and Mark Ravizza, Responsibility and Control, 1998.</li>
+          <li id="Weber1946">[Weber1946] Max Weber, “Politics as a Vocation,” in From Max Weber: Essays in Sociology (Gerth & Mills, eds.), 1946.</li>
+          <li id="Arendt1963">[Arendt1963] Hannah Arendt, Eichmann in Jerusalem: A Report on the Banality of Evil, 1963.</li>
+        </ol>
+    </div>
+</div>
+
+</body>
+</html>
